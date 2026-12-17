@@ -8,7 +8,7 @@ website/
 ├── index.html
 ├── css/        (style Clark + custom.css)
 ├── fonts/      (ikon & font template)
-├── js/         (script Clark + projects.js)
+├── js/         (portfolio.js vanilla JS ringan, tanpa jQuery bloat)
 └── files/
     ├── CV_Ben_Jason_Metrodata_Technical_Consultant.pdf
     └── CV_Ben_Jason_XLSmart_AI_ML_Data.pdf
