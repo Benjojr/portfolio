@@ -1,10 +1,15 @@
 (function () {
   "use strict";
 
+  var prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!prefersReducedMotion) {
+    document.documentElement.classList.add("js-motion");
+  }
+
   var PROJECTS = {
     "rawat-kasih": {
       title: "Rawat Kasih: vital sign module",
-      meta: "Course project, team of 4 | May to Nov 2026 | Kotlin, Jetpack Compose, Cloud Firestore",
+      meta: "Course project, team of 4 | May to Nov 2026 | Kotlin, Jetpack Compose, Cloud Firestore, Laravel",
       problem: "Care homes often log blood pressure and glucose on paper, so sudden changes are noticed late and families receive updates slowly. Rawat Kasih is a multi-role Android app for caregivers, families, and facility admins.",
       mine: "I owned Function 3 (Vital Sign Monitoring and 7-Day Trend Analytics): the data entry screen, client and server validation, risk classification, custom 7-day trend charts, Firestore repository and security rules, unit tests, physical-device testing, and pull request integration. Teammates built medication tracking, shift handover, and the first-aid gallery.",
       points: [
@@ -15,8 +20,9 @@
       ],
       status: "Finished as a course demo (APK released as v1.0-demo).",
       links: [
-        ["Team repository", "https://github.com/dzkyzw/Rawat-Kasih"],
-        ["Demo release", "https://github.com/dzkyzw/Rawat-Kasih/releases/tag/v1.0-demo"]
+        ["Android repository", "https://github.com/dzkyzw/Rawat-Kasih"],
+        ["Demo release", "https://github.com/dzkyzw/Rawat-Kasih/releases/tag/v1.0-demo"],
+        ["Web Laravel repo", "https://github.com/Benjojr/RawatKasih"]
       ]
     },
     "rab-sps": {
@@ -58,8 +64,8 @@
         "Includes a per-session daily deposit calculator, multi-item expense logging, date history, and monthly PDF exports.",
         "Packaged with PyInstaller into a standalone Windows .exe."
       ],
-      status: "Runs as a Windows desktop program. Source and records stay private for business confidentiality.",
-      links: []
+      status: "Runs as a Windows desktop program; source repository published on GitHub.",
+      links: [["Repository", "https://github.com/Benjojr/Timbul-Fishing"]]
     },
     "open5gs": {
       title: "5G Standalone core testbed on K3s",
@@ -109,8 +115,8 @@
         "Composite primary keys, foreign keys, and CHECK constraints enforcing valid grade ranges.",
         "Trigger-generated IDs and relational JOIN queries."
       ],
-      status: "Completed coursework; source code and lab report archived locally.",
-      links: []
+      status: "Completed coursework; venue booking source published on GitHub.",
+      links: [["Repository", "https://github.com/Benjojr/Penyewaan-Lapangan"]]
     },
     "navigationlab": {
       title: "NavigationLab",
@@ -122,8 +128,8 @@
         "DummyJSON REST integration via Retrofit and Coroutines/Flow with debounced search.",
         "Room Database (KSP) and Preferences DataStore for storage; FusedLocationProviderClient with runtime permission checks."
       ],
-      status: "All chapters finished and tested on a physical phone.",
-      links: []
+      status: "All chapters finished, tested on a physical phone, and published on GitHub.",
+      links: [["Repository", "https://github.com/Benjojr/modul-papb"]]
     },
     "laravel": {
       title: "Laravel web labs (CIF64114)",
@@ -134,8 +140,8 @@
         "Public reading with authenticated write rules enforced through PostPolicy.",
         "Username login, role-based redirects, and multiline chat input plus collapsible sidebar fixes."
       ],
-      status: "Completed coursework.",
-      links: []
+      status: "Completed coursework published on GitHub.",
+      links: [["Repository", "https://github.com/Benjojr/Web-Laravel"]]
     },
     "lumen": {
       title: "LUMEN: The Fifteen Trials",
@@ -147,8 +153,8 @@
         "Room culling and triplanar shaders keep frame rates smooth up to 2880 x 1800.",
         "Runs offline as a standalone Windows .exe."
       ],
-      status: "Finished and packaged for submission.",
-      links: []
+      status: "Finished, packaged, and source published on GitHub.",
+      links: [["Repository", "https://github.com/Benjojr/Komputer-Grafis-Project"]]
     },
     "wifi-l3": {
       title: "Wi-Fi audit and redesign, FILKOM floor 3",
@@ -197,9 +203,11 @@
   };
 
   /* 1. Accessible Mobile Navigation */
+  var siteHeader = document.getElementById("siteHeader");
+  var scrollProgress = document.getElementById("scrollProgress");
   var navToggle = document.getElementById("navToggle");
-  var navMenu = document.getElementById("ftco-nav");
-  var navLinks = Array.prototype.slice.call(document.querySelectorAll("#ftco-nav .nav-link"));
+  var navMenu = document.getElementById("navMenu");
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll("#navMenu .nav-link"));
 
   function setNavOpen(open) {
     if (!navToggle || !navMenu) { return; }
@@ -209,8 +217,7 @@
 
   if (navToggle && navMenu) {
     navToggle.addEventListener("click", function () {
-      var isOpen = navMenu.classList.contains("is-open");
-      setNavOpen(!isOpen);
+      setNavOpen(!navMenu.classList.contains("is-open"));
     });
     navLinks.forEach(function (link) {
       link.addEventListener("click", function () {
@@ -219,7 +226,7 @@
     });
   }
 
-  /* Active section highlight on scroll */
+  /* 2. Scroll Spy, Header Elevation & Top Progress Hairline */
   var sections = navLinks
     .map(function (link) {
       var id = link.getAttribute("href");
@@ -227,46 +234,143 @@
     })
     .filter(Boolean);
 
-  function updateActiveNav() {
-    var scrollY = window.scrollY + 140;
+  function onScroll() {
+    var scrollY = window.scrollY || window.pageYOffset || 0;
+    if (siteHeader) {
+      siteHeader.classList.toggle("is-scrolled", scrollY > 24);
+    }
+    if (scrollProgress) {
+      var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      var ratio = docHeight > 0 ? Math.min(1, Math.max(0, scrollY / docHeight)) : 0;
+      scrollProgress.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+    }
+
+    var spyPos = scrollY + 150;
     var currentId = sections.length ? sections[0].id : "";
     for (var i = 0; i < sections.length; i++) {
-      if (sections[i].offsetTop <= scrollY) {
+      if (sections[i].offsetTop <= spyPos) {
         currentId = sections[i].id;
       }
     }
+    if (window.innerHeight + scrollY >= document.documentElement.scrollHeight - 24 && sections.length) {
+      currentId = sections[sections.length - 1].id;
+    }
     navLinks.forEach(function (link) {
-      var matches = link.getAttribute("href") === "#" + currentId;
-      link.classList.toggle("active", matches);
+      link.classList.toggle("active", link.getAttribute("href") === "#" + currentId);
     });
   }
-  window.addEventListener("scroll", updateActiveNav, { passive: true });
-  updateActiveNav();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
 
-  /* 2. Project Track Filter + Empty State (R-26, R-27) */
+  /* 3. Scroll Reveal Observer + Verified Count-Up (MOTION 2) */
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+  var counterEl = document.querySelector("[data-count-target]");
+  var counterRan = false;
+
+  function animateCounter(el) {
+    if (!el || counterRan) { return; }
+    counterRan = true;
+    var target = parseInt(el.getAttribute("data-count-target"), 10);
+    if (isNaN(target) || prefersReducedMotion) {
+      el.textContent = String(target);
+      return;
+    }
+    var duration = 700;
+    var start = null;
+    function step(ts) {
+      if (!start) { start = ts; }
+      var progress = Math.min(1, (ts - start) / duration);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = String(Math.max(1, Math.round(eased * target)));
+      if (progress < 1) {
+        window.requestAnimationFrame(step);
+      } else {
+        el.textContent = String(target);
+      }
+    }
+    window.requestAnimationFrame(step);
+  }
+
+  function revealInViewport() {
+    var vh = window.innerHeight || 800;
+    revealEls.forEach(function (el) {
+      var rect = el.getBoundingClientRect();
+      /* Only reveal once comfortably inside the viewport (matching Clark waypoint offset ~88%) */
+      if (rect.top <= vh * 0.88) {
+        el.classList.add("is-visible");
+      }
+    });
+    if (counterEl && counterEl.getBoundingClientRect().top <= vh * 0.88) {
+      animateCounter(counterEl);
+    }
+  }
+
+  if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+    revealEls.forEach(function (el) { el.classList.add("is-visible"); });
+  } else {
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -10% 0px" });
+
+    revealEls.forEach(function (el) { revealObserver.observe(el); });
+
+    if (counterEl) {
+      var counterObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            animateCounter(counterEl);
+            counterObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.35, rootMargin: "0px 0px -8% 0px" });
+      counterObserver.observe(counterEl);
+    }
+
+    revealInViewport();
+    window.addEventListener("hashchange", function () {
+      window.setTimeout(revealInViewport, 120);
+    });
+  }
+
+  /* 4. Project Track Filter with Smooth Choreographed Exit -> Staggered Enter (R-26, R-27) */
   var filterButtons = Array.prototype.slice.call(document.querySelectorAll(".filter-btn"));
   var featuredGrid = document.getElementById("featuredGrid");
   var featuredTiles = Array.prototype.slice.call(document.querySelectorAll("#featuredGrid [data-track]"));
   var moreSection = document.getElementById("moreSection");
+  var moreList = document.getElementById("moreList");
   var moreItems = Array.prototype.slice.call(document.querySelectorAll("#moreList [data-track]"));
   var filterStatus = document.getElementById("projectFilterStatus");
   var emptyState = document.getElementById("projectEmptyState");
   var resetFilterBtn = document.getElementById("resetFilterBtn");
+  var currentTrack = "all";
+  var filterTimer = null;
 
-  function applyFilter(track) {
+  function commitFilter(track, animateEnter) {
     var featuredVisible = 0;
     var moreVisible = 0;
 
     featuredTiles.forEach(function (tile) {
       var show = track === "all" || tile.getAttribute("data-track") === track;
       tile.hidden = !show;
-      if (show) { featuredVisible++; }
+      if (show) {
+        tile.classList.add("is-visible");
+        tile.style.setProperty("--enter-delay", (featuredVisible * 55) + "ms");
+        featuredVisible++;
+      }
     });
 
     moreItems.forEach(function (item) {
       var show = track === "all" || item.getAttribute("data-track") === track;
       item.hidden = !show;
-      if (show) { moreVisible++; }
+      if (show) {
+        item.style.setProperty("--enter-delay", (moreVisible * 40) + "ms");
+        moreVisible++;
+      }
     });
 
     var total = featuredVisible + moreVisible;
@@ -274,13 +378,38 @@
     if (featuredGrid) {
       featuredGrid.classList.toggle("is-filtered", track !== "all");
       featuredGrid.hidden = featuredVisible === 0;
+      featuredGrid.classList.remove("is-exiting", "is-entering");
+      if (animateEnter && !prefersReducedMotion && featuredVisible > 0) {
+        void featuredGrid.offsetWidth;
+        featuredGrid.classList.add("is-entering");
+      }
     }
     if (moreSection) {
       moreSection.hidden = moreVisible === 0;
+      moreSection.classList.remove("is-exiting");
+      if (moreVisible > 0) { moreSection.classList.add("is-visible"); }
+    }
+    if (moreList) {
+      moreList.classList.remove("is-entering");
+      if (animateEnter && !prefersReducedMotion && moreVisible > 0) {
+        void moreList.offsetWidth;
+        moreList.classList.add("is-entering");
+      }
     }
     if (emptyState) {
       emptyState.hidden = total > 0;
     }
+
+    if (filterStatus) {
+      filterStatus.textContent = track === "all"
+        ? "Showing all " + total + " projects."
+        : "Showing " + total + " projects in " + (TRACK_LABELS[track] || track) + ".";
+    }
+  }
+
+  function applyFilter(track) {
+    if (track === currentTrack && !filterTimer) { return; }
+    currentTrack = track;
 
     filterButtons.forEach(function (btn) {
       var active = btn.getAttribute("data-filter") === track;
@@ -288,13 +417,23 @@
       btn.setAttribute("aria-pressed", active ? "true" : "false");
     });
 
-    if (filterStatus) {
-      if (track === "all") {
-        filterStatus.textContent = "Showing all " + total + " projects.";
-      } else {
-        filterStatus.textContent = "Showing " + total + " projects in " + (TRACK_LABELS[track] || track) + ".";
-      }
+    if (filterTimer) {
+      window.clearTimeout(filterTimer);
+      filterTimer = null;
     }
+
+    if (prefersReducedMotion) {
+      commitFilter(track, false);
+      return;
+    }
+
+    if (featuredGrid && !featuredGrid.hidden) { featuredGrid.classList.add("is-exiting"); }
+    if (moreSection && !moreSection.hidden) { moreSection.classList.add("is-exiting"); }
+
+    filterTimer = window.setTimeout(function () {
+      filterTimer = null;
+      commitFilter(track, true);
+    }, 150);
   }
 
   filterButtons.forEach(function (btn) {
@@ -310,7 +449,7 @@
     });
   }
 
-  /* 3. Accessible Project Detail Modal with Focus Trap & Restore (R-32, R-39, R-27) */
+  /* 5. Accessible Project Detail Modal with Focus Trap & Restore */
   var modal = document.getElementById("projectModal");
   var modalTitle = document.getElementById("projectModalTitle");
   var modalMeta = document.getElementById("projectModalMeta");
@@ -411,7 +550,6 @@
       return;
     }
 
-    /* Trap Tab focus inside open modal */
     if (event.key === "Tab" && modal && !modal.hidden) {
       var focusables = Array.prototype.slice.call(
         modal.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')

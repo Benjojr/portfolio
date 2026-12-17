@@ -5,44 +5,46 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Ben Jason Maruli Ritonga | Portfolio</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2313171b'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='15' fill='%23ffbd39'%3EBJ%3C/text%3E%3C/svg%3E">
-    <meta name="description" content="Portfolio of Ben Jason Maruli Ritonga, fifth-semester Informatics Engineering student at Universitas Brawijaya. Databases, small business tools, and machine learning projects.">
+    <meta name="description" content="Portfolio of Ben Jason Maruli Ritonga, fifth-semester Informatics Engineering student at Universitas Brawijaya. Databases, software engineering, and machine learning projects.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="css/open-iconic-bootstrap.min.css">
-    <link rel="stylesheet" href="css/icomoon.css">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/custom.css">
+    <link rel="stylesheet" href="css/styles.css">
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <header class="site-header">
-      <nav class="navbar navbar-expand-lg navbar-dark ftco_navbar ftco-navbar-light site-navbar-target" id="ftco-navbar" aria-label="Primary">
-        <div class="container">
-          <a class="navbar-brand" href="#home-section">Ben Jason</a>
+    <header class="site-header" id="siteHeader">
+      <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+      <nav class="navbar" id="siteNav" aria-label="Primary">
+        <div class="container nav-inner">
+          <a class="nav-brand" href="#home-section">BEN JASON</a>
+
           <button
-            class="navbar-toggler"
+            class="nav-toggle"
             type="button"
             id="navToggle"
-            aria-controls="ftco-nav"
+            aria-controls="navMenu"
             aria-expanded="false"
             aria-label="Toggle navigation menu"
           >
-            <span class="oi oi-menu" aria-hidden="true"></span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
             <span>Menu</span>
           </button>
 
-          <div class="collapse navbar-collapse" id="ftco-nav">
-            <ul class="navbar-nav nav ml-auto">
-              <li class="nav-item"><a href="#home-section" class="nav-link active"><span>Home</span></a></li>
-              <li class="nav-item"><a href="#about-section" class="nav-link"><span>About</span></a></li>
-              <li class="nav-item"><a href="#resume-section" class="nav-link"><span>Resume</span></a></li>
-              <li class="nav-item"><a href="#skills-section" class="nav-link"><span>Skills</span></a></li>
-              <li class="nav-item"><a href="#projects-section" class="nav-link"><span>Projects</span></a></li>
-              <li class="nav-item"><a href="#contact-section" class="nav-link"><span>Contact</span></a></li>
+          <div class="nav-menu" id="navMenu">
+            <ul class="nav-list">
+              <li><a href="#home-section" class="nav-link active">Home</a></li>
+              <li><a href="#about-section" class="nav-link">About</a></li>
+              <li><a href="#resume-section" class="nav-link">Resume</a></li>
+              <li><a href="#skills-section" class="nav-link">Skills</a></li>
+              <li><a href="#projects-section" class="nav-link">Projects</a></li>
+              <li><a href="#contact-section" class="nav-link">Contact</a></li>
             </ul>
           </div>
         </div>
@@ -54,17 +56,17 @@
         <div class="container">
           <div class="hero-grid">
             <div class="hero-copy">
-              <p class="hero-kicker">Hello!</p>
-              <h1 class="hero-title">I'm <span>Ben Jason</span></h1>
-              <p class="hero-lead">Informatics Engineering Student, Database First.</p>
-              <p class="hero-submeta">Universitas Brawijaya (Semester 5, GPA 3.71 / 4.00)</p>
-              <div class="cta-group">
-                <a href="#projects-section" class="btn btn-primary py-3 px-4">See projects</a>
-                <a href="files/CV_Ben_Jason_Metrodata_Technical_Consultant.pdf" target="_blank" rel="noopener" class="btn btn-white btn-outline-white py-3 px-4">Download CV</a>
+              <p class="hero-kicker hero-anim" style="--d:0ms">Hello!</p>
+              <h1 class="hero-title hero-anim" style="--d:90ms">I'm <span>Ben Jason</span></h1>
+              <p class="hero-lead hero-anim" style="--d:170ms">Informatics Engineering Student</p>
+              <p class="hero-submeta hero-anim" style="--d:230ms">Database-first developer at Universitas Brawijaya (Semester 5, GPA 3.71 / 4.00)</p>
+              <div class="cta-group hero-anim" style="--d:300ms">
+                <a href="#projects-section" class="btn btn-primary">See projects</a>
+                <a href="files/CV_Ben_Jason_Metrodata_Technical_Consultant.pdf" target="_blank" rel="noopener" class="btn btn-outline">Download CV</a>
               </div>
             </div>
 
-            <div class="hero-portrait-stage">
+            <div class="hero-portrait-stage hero-anim-portrait" style="--d:140ms">
               <img
                 src="images/ben-hero-almamater.png"
                 width="310"
@@ -79,45 +81,46 @@
         </div>
       </section>
 
-      <section class="ftco-about ftco-section ftco-no-pb" id="about-section">
+      <section class="section" id="about-section">
         <div class="container">
-          <div class="row d-flex align-items-center">
-            <div class="col-md-5 col-lg-5 d-flex justify-content-center mb-4 mb-md-0">
-              <div class="about-portrait-stage">
-                <img
-                  src="images/ben-about-casual.png"
-                  width="491"
-                  height="761"
-                  loading="lazy"
-                  decoding="async"
-                  class="about-portrait-img"
-                  alt="Ben Jason Maruli Ritonga seated in a white and teal varsity jacket"
-                >
-              </div>
+          <div class="about-grid">
+            <div class="about-portrait-stage reveal reveal-left">
+              <img
+                src="images/ben-about-casual.png"
+                width="491"
+                height="761"
+                loading="lazy"
+                decoding="async"
+                class="about-portrait-img"
+                alt="Ben Jason Maruli Ritonga seated in a white and teal varsity jacket"
+              >
             </div>
-            <div class="col-md-7 col-lg-7 pl-lg-5">
-              <div class="heading-section">
-                <span class="big" aria-hidden="true">About</span>
-                <h2 class="mb-4">About Me</h2>
-                <p>I am a fifth-semester Informatics Engineering student in Malang. I enjoy the part of a project where data has to stay accurate: table design, validation rules, and preventing two simultaneous saves from overwriting each other.</p>
-                <p>Most of what I have built started from a real need nearby: my KKN group's budget tracker, a village bookkeeping bot, and a fishing business's daily deposit matcher. I am newer to machine learning and learn it by writing the algorithms myself.</p>
-                <ul class="about-info mt-4 px-0">
-                  <li class="d-flex"><span>Name:</span> <span>Ben Jason Maruli Ritonga</span></li>
-                  <li class="d-flex"><span>University:</span> <span>Universitas Brawijaya (FILKOM, GPA 3.71)</span></li>
-                  <li class="d-flex"><span>Location:</span> <span>Malang, Indonesia</span></li>
-                  <li class="d-flex"><span>Email:</span> <span><a href="mailto:ben.jason523@gmail.com">ben.jason523@gmail.com</a></span></li>
-                  <li class="d-flex"><span>GitHub:</span> <span><a href="https://github.com/Benjojr" target="_blank" rel="noopener">github.com/Benjojr</a></span></li>
-                  <li class="d-flex"><span>LinkedIn:</span> <span><a href="https://www.linkedin.com/in/ben-jason-maruli-ritonga-80565328a/" target="_blank" rel="noopener">Ben Jason Maruli Ritonga</a></span></li>
-                </ul>
+
+            <div class="about-body">
+              <div class="section-head reveal" style="--stagger:80ms">
+                <span class="ghost-title" aria-hidden="true">About</span>
+                <h2>About Me</h2>
               </div>
-              <div class="about-stat mt-4">
-                <p class="about-stat-line mb-3">
-                  <span class="about-stat-number">14</span>
+              <p class="lead-copy reveal" style="--stagger:160ms">I am a fifth-semester Informatics Engineering student in Malang. I enjoy the part of a project where data has to stay accurate: table design, validation rules, and preventing two simultaneous saves from overwriting each other.</p>
+              <p class="lead-copy reveal" style="--stagger:220ms">Most of what I have built started from a real need nearby: my KKN group's budget tracker, a village bookkeeping bot, and a fishing business's daily deposit matcher. I am newer to machine learning and learn it by writing the algorithms myself.</p>
+
+              <ul class="about-info reveal" style="--stagger:280ms">
+                <li><span class="info-label">Name:</span><span class="info-value">Ben Jason Maruli Ritonga</span></li>
+                <li><span class="info-label">University:</span><span class="info-value">Universitas Brawijaya (FILKOM, GPA 3.71)</span></li>
+                <li><span class="info-label">Location:</span><span class="info-value">Malang, Indonesia</span></li>
+                <li><span class="info-label">Email:</span><span class="info-value"><a class="inline-link" href="mailto:ben.jason523@gmail.com">ben.jason523@gmail.com</a></span></li>
+                <li><span class="info-label">GitHub:</span><span class="info-value"><a class="inline-link" href="https://github.com/Benjojr" target="_blank" rel="noopener">github.com/Benjojr</a></span></li>
+                <li><span class="info-label">LinkedIn:</span><span class="info-value"><a class="inline-link" href="https://www.linkedin.com/in/ben-jason-maruli-ritonga-80565328a/" target="_blank" rel="noopener">Ben Jason Maruli Ritonga</a></span></li>
+              </ul>
+
+              <div class="about-stat reveal" style="--stagger:340ms">
+                <p class="about-stat-line">
+                  <span class="about-stat-number" data-count-target="14">14</span>
                   <span class="about-stat-label">Documented projects</span>
                 </p>
                 <div class="cta-group">
-                  <a href="files/CV_Ben_Jason_Metrodata_Technical_Consultant.pdf" target="_blank" rel="noopener" class="btn btn-primary py-3 px-4">CV: Database / Consultant</a>
-                  <a href="files/CV_Ben_Jason_XLSmart_AI_ML_Data.pdf" target="_blank" rel="noopener" class="btn btn-white btn-outline-white py-3 px-4">CV: AI / ML / Data</a>
+                  <a href="files/CV_Ben_Jason_Metrodata_Technical_Consultant.pdf" target="_blank" rel="noopener" class="btn btn-primary">CV: Database / Consultant</a>
+                  <a href="files/CV_Ben_Jason_XLSmart_AI_ML_Data.pdf" target="_blank" rel="noopener" class="btn btn-outline">CV: AI / ML / Data</a>
                 </div>
               </div>
             </div>
@@ -125,105 +128,99 @@
         </div>
       </section>
 
-      <section class="ftco-section ftco-no-pb" id="resume-section">
+      <section class="section" id="resume-section">
         <div class="container">
-          <div class="row justify-content-center pb-5">
-            <div class="col-md-10 heading-section text-center">
-              <span class="big big-2" aria-hidden="true">Resume</span>
-              <h2 class="mb-4">Resume</h2>
-              <p>Education and organizational roles that taught me how to handle other people's money and records carefully.</p>
-            </div>
+          <div class="section-head section-head-center reveal">
+            <span class="ghost-title ghost-center" aria-hidden="true">Resume</span>
+            <h2>Resume</h2>
+            <p class="section-intro">Education and organizational roles that taught me how to handle other people's money and records carefully.</p>
           </div>
-          <div class="row">
-            <div class="col-md-6">
-              <div class="resume-wrap">
-                <span class="date">2024 - Present</span>
-                <h3>B.Sc. Informatics Engineering</h3>
-                <span class="position">Universitas Brawijaya, FILKOM</span>
-                <p class="mt-3">Semester 5 (GPA 3.71 / 4.00). Relevant coursework includes database systems, web and mobile development, neural networks, information security, and computer networks.</p>
-              </div>
-              <div class="resume-wrap">
-                <span class="date">Jul - Aug 2026</span>
-                <h3>Treasurer &amp; UMKM Go Digital Coordinator</h3>
-                <span class="position">MMD FILKOM UB, Group 38 (Desa Sumberkembar, Blitar)</span>
-                <p class="mt-3">Managed budgets for three programs and six divisions, built the group's cash and expense web app, and coordinated digitization (QRIS, WhatsApp Business, Telegram bookkeeping bot) for 16 local micro-businesses.</p>
-              </div>
-            </div>
-            <div class="col-md-6">
-              <div class="resume-wrap">
-                <span class="date">Nov - Dec 2026</span>
-                <h3>QRIS Payment Auditor</h3>
-                <span class="position">Farewell POROS 2026</span>
-                <p class="mt-3">Matched 74 form submissions and 65 transfer proofs against QRIS merchant records for 39 participants (Rp3,780,000 confirmed) and traced 100% of a Rp340,000 gap back to specific entries.</p>
-              </div>
-              <div class="resume-wrap">
-                <span class="date">2025 - 2026</span>
-                <h3>Media Relations &amp; PDD Co-Coordinator</h3>
-                <span class="position">UAKK UB, PMBK, COSMOS, GPdI Gloria Christmas Committee</span>
-                <p class="mt-3">Handled media relations and publication assets for campus and church events, plus co-coordinated the Publication, Design, and Documentation team for GPdI Gloria Christmas 2026 (Rp2,000,000 budget).</p>
-              </div>
-            </div>
+
+          <div class="resume-grid">
+            <article class="resume-card reveal" style="--stagger:0ms">
+              <span class="resume-date">2024 - Present</span>
+              <h3>B.Sc. Informatics Engineering</h3>
+              <p class="resume-org">Universitas Brawijaya, FILKOM</p>
+              <p class="resume-desc">Semester 5 (GPA 3.71 / 4.00). Relevant coursework includes database systems, web and mobile development, neural networks, information security, and computer networks.</p>
+            </article>
+
+            <article class="resume-card reveal" style="--stagger:90ms">
+              <span class="resume-date">Nov - Dec 2026</span>
+              <h3>QRIS Payment Auditor</h3>
+              <p class="resume-org">Farewell POROS 2026</p>
+              <p class="resume-desc">Matched 74 form submissions and 65 transfer proofs against QRIS merchant records for 39 participants (Rp3,780,000 confirmed) and traced 100% of a Rp340,000 gap back to specific entries.</p>
+            </article>
+
+            <article class="resume-card reveal" style="--stagger:150ms">
+              <span class="resume-date">Jul - Aug 2026</span>
+              <h3>Treasurer &amp; UMKM Go Digital Coordinator</h3>
+              <p class="resume-org">MMD FILKOM UB, Group 38 (Desa Sumberkembar, Blitar)</p>
+              <p class="resume-desc">Managed budgets for three programs and six divisions, built the group's cash and expense web app, and coordinated digitization (QRIS, WhatsApp Business, Telegram bookkeeping bot) for 16 local micro-businesses.</p>
+            </article>
+
+            <article class="resume-card reveal" style="--stagger:220ms">
+              <span class="resume-date">2025 - 2026</span>
+              <h3>Media Relations &amp; PDD Co-Coordinator</h3>
+              <p class="resume-org">UAKK UB, PMBK, COSMOS, GPdI Gloria Christmas Committee</p>
+              <p class="resume-desc">Handled media relations and publication assets for campus and church events, plus co-coordinated the Publication, Design, and Documentation team for GPdI Gloria Christmas 2026 (Rp2,000,000 budget).</p>
+            </article>
           </div>
-          <div class="row justify-content-center mt-4">
-            <div class="col-md-10 text-center">
-              <div class="cta-group justify-center">
-                <a href="files/CV_Ben_Jason_Metrodata_Technical_Consultant.pdf" target="_blank" rel="noopener" class="btn btn-primary py-3 px-4">Download CV (Technical Consultant)</a>
-                <a href="files/CV_Ben_Jason_XLSmart_AI_ML_Data.pdf" target="_blank" rel="noopener" class="btn btn-white btn-outline-white py-3 px-4">Download CV (AI / ML &amp; Data)</a>
-              </div>
+
+          <div class="resume-cta reveal">
+            <div class="cta-group cta-center">
+              <a href="files/CV_Ben_Jason_Metrodata_Technical_Consultant.pdf" target="_blank" rel="noopener" class="btn btn-primary">Download CV (Technical Consultant)</a>
+              <a href="files/CV_Ben_Jason_XLSmart_AI_ML_Data.pdf" target="_blank" rel="noopener" class="btn btn-outline">Download CV (AI / ML &amp; Data)</a>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="ftco-section" id="skills-section">
+      <section class="section" id="skills-section">
         <div class="container">
-          <div class="row justify-content-center pb-5">
-            <div class="col-md-10 heading-section text-center">
-              <span class="big big-2" aria-hidden="true">Skills</span>
-              <h2 class="mb-4">Skills</h2>
-              <p>Every tool listed below was used directly in one of the projects on this page, without self-rated percentage bars.</p>
-            </div>
+          <div class="section-head section-head-center reveal">
+            <span class="ghost-title ghost-center" aria-hidden="true">Skills</span>
+            <h2>Skills</h2>
+            <p class="section-intro">Every tool listed below was used directly in one of the projects on this page or my GitHub repositories, without self-rated percentages.</p>
           </div>
-          <div class="row skills-list">
-            <div class="col-md-6">
+
+          <div class="skills-grid">
+            <div class="skill-group reveal" style="--stagger:0ms">
               <h3>Databases</h3>
               <p>Microsoft SQL Server (T-SQL, triggers, joins), Cloud Firestore and Security Rules, MySQL, SQLite and Room, MongoDB, Google Sheets as a structured ledger</p>
             </div>
-            <div class="col-md-6">
+            <div class="skill-group reveal" style="--stagger:70ms">
               <h3>Languages</h3>
-              <p>SQL, Python, Java, Kotlin, JavaScript (including Google Apps Script), PHP, GDScript</p>
+              <p>SQL, Python, Java, Kotlin, JavaScript (including Google Apps Script), PHP, Blade, HTML/CSS, GDScript</p>
             </div>
-            <div class="col-md-6">
+            <div class="skill-group reveal" style="--stagger:140ms">
               <h3>Data &amp; Machine Learning</h3>
               <p>NumPy, Pandas, scikit-learn, Tesseract OCR, Gemini API, Differential Privacy (diffprivlib), statistical inference</p>
             </div>
-            <div class="col-md-6">
+            <div class="skill-group reveal" style="--stagger:210ms">
               <h3>Apps &amp; Web</h3>
-              <p>Jetpack Compose, Retrofit, Room, DataStore, Flask, Laravel, Java Swing, Godot 4</p>
+              <p>Jetpack Compose, Retrofit, Room, DataStore, Flask, Laravel, Java Swing (JDBC, FlatLaf), Godot 4</p>
             </div>
-            <div class="col-md-6">
+            <div class="skill-group reveal" style="--stagger:280ms">
               <h3>Infrastructure &amp; Networks</h3>
               <p>Kubernetes (K3s), Docker, Open5GS 5G Core, Linux and WSL2, Wireshark and tcpdump, FRRouting (OSPF, BGP, RPKI), Wi-Fi site surveys</p>
             </div>
-            <div class="col-md-6">
+            <div class="skill-group reveal" style="--stagger:350ms">
               <h3>Engineering Practice</h3>
-              <p>Git and pull requests, ERD and BPMN modeling, Figma, technical reporting and financial reconciliation</p>
+              <p>Git and pull requests, ERD and BPMN modeling, PlantUML, Figma, technical reporting and financial reconciliation</p>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="ftco-section ftco-project" id="projects-section">
+      <section class="section" id="projects-section">
         <div class="container">
-          <div class="row justify-content-center pb-4">
-            <div class="col-md-10 heading-section text-center">
-              <span class="big big-2" aria-hidden="true">Projects</span>
-              <h2 class="mb-4">Projects</h2>
-              <p>Filter by track or open any project to read the problem, my own contribution, and verified details.</p>
-            </div>
+          <div class="section-head section-head-center reveal">
+            <span class="ghost-title ghost-center" aria-hidden="true">Projects</span>
+            <h2>Projects</h2>
+            <p class="section-intro">Filter by track or open any project to read the problem, my own contribution, and verified links.</p>
           </div>
 
-          <div class="project-toolbar">
+          <div class="project-toolbar reveal">
             <div class="project-filters" role="group" aria-label="Filter projects by track">
               <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All (14)</button>
               <button type="button" class="filter-btn" data-filter="db" aria-pressed="false">Database &amp; Systems (6)</button>
@@ -234,44 +231,44 @@
           </div>
 
           <div class="projects-grid" id="featuredGrid">
-            <button type="button" class="project tile tile-1 span-4" data-project="rawat-kasih" data-track="db">
+            <button type="button" class="project-tile tile-1 span-4 reveal" style="--stagger:0ms" data-project="rawat-kasih" data-track="db">
               <span class="tile-kicker">01 / Android, Firestore</span>
               <span class="tile-title">Rawat Kasih: vital sign module</span>
               <span class="tile-meta">Team of 4, 2026</span>
             </button>
 
-            <button type="button" class="project tile tile-2 span-8" data-project="rab-sps" data-track="db">
+            <button type="button" class="project-tile tile-2 span-8 reveal" style="--stagger:80ms" data-project="rab-sps" data-track="db">
               <span class="tile-kicker">02 / Apps Script, Sheets</span>
               <span class="tile-title">Budget and expense web app for MMD 38</span>
               <span class="tile-meta">Treasurer and builder, 2026</span>
             </button>
 
-            <button type="button" class="project tile tile-3 span-7" data-project="bot-sumberkembar" data-track="ai">
+            <button type="button" class="project-tile tile-3 span-7 reveal" style="--stagger:140ms" data-project="bot-sumberkembar" data-track="ai">
               <span class="tile-kicker">03 / Telegram, Gemini API</span>
               <span class="tile-title">Bookkeeping bot for village businesses</span>
               <span class="tile-meta">MMD 38, 2026</span>
             </button>
 
-            <button type="button" class="project tile tile-5 span-5" data-project="open5gs" data-track="net">
+            <button type="button" class="project-tile tile-5 span-5 reveal" style="--stagger:200ms" data-project="open5gs" data-track="net">
               <span class="tile-kicker">04 / Kubernetes, 5G</span>
               <span class="tile-title">5G core testbed on K3s</span>
               <span class="tile-meta">Team of 4, 2026</span>
             </button>
 
-            <button type="button" class="project tile tile-4 span-7" data-project="timbul-fishing" data-track="db">
+            <button type="button" class="project-tile tile-4 span-7 reveal" style="--stagger:260ms" data-project="timbul-fishing" data-track="db">
               <span class="tile-kicker">05 / Python, SQLite, OCR</span>
               <span class="tile-title">BuktiTF: transfer receipt matcher</span>
               <span class="tile-meta">Timbul Fishing, 2026</span>
             </button>
 
-            <button type="button" class="project tile tile-6 span-5" data-project="jst-llm" data-track="ai">
+            <button type="button" class="project-tile tile-6 span-5 reveal" style="--stagger:320ms" data-project="jst-llm" data-track="ai">
               <span class="tile-kicker">06 / NumPy, Research</span>
               <span class="tile-title">Neural nets from scratch and thesis proposal</span>
               <span class="tile-meta">Kaggle &amp; UB, 2026</span>
             </button>
           </div>
 
-          <div class="more-projects mt-5" id="moreSection">
+          <div class="more-projects reveal" id="moreSection">
             <h3 class="more-title">More projects</h3>
             <ul class="more-list" id="moreList">
               <li data-track="db">
@@ -327,64 +324,82 @@
 
           <div class="empty-state" id="projectEmptyState" hidden>
             <p>No projects match this filter right now.</p>
-            <button type="button" class="btn btn-primary py-2 px-4" id="resetFilterBtn">Show all 14 projects</button>
+            <button type="button" class="btn btn-primary" id="resetFilterBtn">Show all 14 projects</button>
           </div>
         </div>
       </section>
 
-      <section class="ftco-section contact-section ftco-no-pb" id="contact-section">
+      <section class="section contact-section" id="contact-section">
         <div class="container">
-          <div class="row justify-content-center mb-5 pb-2">
-            <div class="col-md-8 heading-section text-center">
-              <span class="big big-2" aria-hidden="true">Contact</span>
-              <h2 class="mb-4">Contact</h2>
-              <p>Open to a Semester 6 internship (February to June 2027) in database, technical consulting, data, or software roles.</p>
-            </div>
+          <div class="section-head section-head-center reveal">
+            <span class="ghost-title ghost-center" aria-hidden="true">Contact</span>
+            <h2>Contact</h2>
+            <p class="section-intro">Open to a Semester 6 internship (February to June 2027) in database, technical consulting, data, or software roles.</p>
           </div>
 
-          <div class="row d-flex contact-info mb-4">
-            <div class="col-sm-6 col-lg-3 d-flex">
-              <div class="align-self-stretch box p-3 text-center">
-                <div class="icon d-flex align-items-center justify-content-center" aria-hidden="true"><span class="icon-paper-plane"></span></div>
-                <h3 class="mb-3">Email</h3>
-                <p><a class="contact-link" href="mailto:ben.jason523@gmail.com">ben.jason523@<wbr>gmail.com</a></p>
+          <div class="contact-grid">
+            <div class="contact-card reveal" style="--stagger:0ms">
+              <div class="contact-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
               </div>
+              <h3>Email</h3>
+              <p><a class="contact-link" href="mailto:ben.jason523@gmail.com">ben.jason523@<wbr>gmail.com</a></p>
             </div>
-            <div class="col-sm-6 col-lg-3 d-flex">
-              <div class="align-self-stretch box p-3 text-center">
-                <div class="icon d-flex align-items-center justify-content-center" aria-hidden="true"><span class="icon-paper-plane"></span></div>
-                <h3 class="mb-3">Campus email</h3>
-                <p><a class="contact-link" href="mailto:benjason2608@student.ub.ac.id">benjason2608@<wbr>student.ub.ac.id</a></p>
+
+            <div class="contact-card reveal" style="--stagger:80ms">
+              <div class="contact-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                  <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                </svg>
               </div>
+              <h3>Campus email</h3>
+              <p><a class="contact-link" href="mailto:benjason2608@student.ub.ac.id">benjason2608@<wbr>student.ub.ac.id</a></p>
             </div>
-            <div class="col-sm-6 col-lg-3 d-flex">
-              <div class="align-self-stretch box p-3 text-center">
-                <div class="icon d-flex align-items-center justify-content-center" aria-hidden="true"><span class="icon-globe"></span></div>
-                <h3 class="mb-3">GitHub</h3>
-                <p><a class="contact-link" href="https://github.com/Benjojr" target="_blank" rel="noopener">github.com/Benjojr</a></p>
+
+            <div class="contact-card reveal" style="--stagger:160ms">
+              <div class="contact-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M2 12h20"></path>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                </svg>
               </div>
+              <h3>GitHub</h3>
+              <p><a class="contact-link" href="https://github.com/Benjojr" target="_blank" rel="noopener">github.com/Benjojr</a></p>
             </div>
-            <div class="col-sm-6 col-lg-3 d-flex">
-              <div class="align-self-stretch box p-3 text-center">
-                <div class="icon d-flex align-items-center justify-content-center" aria-hidden="true"><span class="icon-map-signs"></span></div>
-                <h3 class="mb-3">Location</h3>
-                <p class="contact-static">Malang, East Java, Indonesia</p>
+
+            <div class="contact-card reveal" style="--stagger:240ms">
+              <div class="contact-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
               </div>
+              <h3>Location</h3>
+              <p class="contact-static">Malang, East Java, Indonesia</p>
             </div>
           </div>
         </div>
       </section>
     </main>
 
-    <footer class="ftco-footer">
-      <div class="container">
-        <div class="row">
-          <div class="col-md-12 text-center">
-            <p class="mb-0">
-              Ben Jason Maruli Ritonga | Base template: Clark by <a href="https://colorlib.com" target="_blank" rel="noopener">Colorlib</a> (CC BY 3.0)
-            </p>
-          </div>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-links">
+          <a href="https://github.com/Benjojr" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/ben-jason-maruli-ritonga-80565328a/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="mailto:ben.jason523@gmail.com">Email</a>
         </div>
+        <a class="back-to-top" href="#home-section">
+          <span>Back to top</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m18 15-6-6-6 6"></path>
+          </svg>
+        </a>
       </div>
     </footer>
 
