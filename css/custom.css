@@ -1,0 +1,333 @@
+/* Custom styles on top of the Clark template (Colorlib, CC BY 3.0) */
+
+/* Ensure sections never get stuck invisible on hash navigation or fast scrolling */
+.ftco-animate {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Subtle watermark contrast so headings stay crisp */
+.heading-section h1.big {
+  color: rgba(255, 255, 255, 0.07);
+}
+
+/* Hero layout: prevent text from colliding with the right code panel */
+.owl-carousel.home-slider .slider-item .slider-text .one-third.hero-panel {
+  background-color: #13171b;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  height: 750px !important;
+}
+.hero-panel .overlay {
+  display: none !important;
+}
+.hero-code {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  padding: 2.25rem 2.5rem;
+  max-width: 100%;
+  overflow: hidden;
+  background: transparent;
+  color: #d6e0e5;
+  font-family: "Consolas", "Cascadia Mono", monospace;
+  font-size: 14px;
+  line-height: 1.75;
+  white-space: pre-wrap;
+}
+.hero-code code {
+  color: inherit;
+  font-size: inherit;
+}
+
+@media (min-width: 992px) {
+  .owl-carousel.home-slider .slider-item .slider-text .one-third.hero-panel {
+    width: 48%;
+  }
+  .owl-carousel.home-slider .slider-item .slider-text .one-forth {
+    width: 100%;
+    max-width: 1140px;
+  }
+  .owl-carousel.home-slider .slider-item .slider-text .one-forth .text {
+    max-width: 49%;
+    padding-left: 15px;
+    padding-right: 2rem;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .owl-carousel.home-slider .slider-item .slider-text .one-third.hero-panel {
+    background-color: #0d1013;
+    border-left: none;
+  }
+  .hero-code {
+    display: none;
+  }
+}
+
+/* About panel */
+.ftco-about .img-about {
+  width: 100%;
+}
+.ftco-about .img-about .overlay {
+  display: none;
+}
+.about-panel {
+  background-color: #151a1e;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  width: 100%;
+  min-height: 360px;
+  position: relative;
+  z-index: 0;
+  border-radius: 4px;
+}
+.about-panel-text {
+  position: relative;
+  z-index: 2;
+  padding: 2.5rem;
+  color: #fff;
+}
+.about-panel-text span {
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 13px;
+  color: #ffbd39;
+}
+.about-panel-text strong {
+  display: block;
+  font-size: 42px;
+  line-height: 1.15;
+  margin: 8px 0 12px;
+  color: #fff;
+}
+.about-panel-text p {
+  color: rgba(255, 255, 255, 0.78);
+  margin: 0;
+}
+
+/* Side-by-side CV buttons */
+.cv-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+}
+.cv-btn-group.justify-center {
+  justify-content: center;
+}
+
+/* Focus cards (.services-1) dark-mode legibility + hover contrast */
+.services-1 .desc p {
+  margin-top: 26px;
+  margin-bottom: 0;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 15px;
+  line-height: 1.65;
+  transition: color 0.3s ease;
+}
+.services-1:hover .desc p {
+  color: rgba(0, 0, 0, 0.84);
+}
+
+/* Skills: clean grouped lists on dark theme (no arbitrary percentages) */
+.skills-list h3 {
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.skills-list p {
+  color: rgba(255, 255, 255, 0.74);
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  line-height: 1.65;
+}
+
+/* Project tiles: flat dark surfaces, text always readable, crisp gold hover */
+.tile {
+  background-color: #1b2227;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+}
+.tile-1 { background-color: #1c2b35; }
+.tile-2 { background-color: #172026; }
+.tile-3 { background-color: #252930; }
+.tile-4 { background-color: #1f2b30; }
+.tile-5 { background-color: #1a2826; }
+.tile-6 { background-color: #25232f; }
+
+.project .overlay {
+  z-index: 0;
+}
+@media (max-width: 767.98px) {
+  .project .overlay {
+    opacity: 0;
+  }
+}
+.project .text {
+  position: relative;
+  z-index: 2;
+  opacity: 1;
+  max-width: 90%;
+}
+.project .text small {
+  display: block;
+  color: #ffbd39;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  transition: color 0.25s ease;
+}
+.project .text h3 {
+  font-size: 22px;
+  line-height: 1.3;
+}
+.project .text h3 a {
+  color: #fff;
+  transition: color 0.25s ease;
+}
+.project .text span {
+  color: rgba(255, 255, 255, 0.74);
+  transition: color 0.25s ease;
+}
+.project:hover .text small,
+.project:focus .text small {
+  color: #111;
+}
+.project:hover .text h3 a,
+.project:focus .text h3 a {
+  color: #000;
+}
+.project:hover .text span,
+.project:focus .text span {
+  color: rgba(0, 0, 0, 0.78);
+}
+
+/* More projects list (high-contrast dark theme) */
+.more-title {
+  color: #fff;
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+.more-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+.more-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+.more-list a {
+  font-weight: 600;
+  color: #fff;
+  transition: color 0.2s ease;
+}
+.more-list a:hover {
+  color: #ffbd39;
+  text-decoration: none;
+}
+.more-list span {
+  color: rgba(255, 255, 255, 0.68);
+  text-align: right;
+  font-size: 14px;
+}
+@media (max-width: 767.98px) {
+  .more-list li {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .more-list span {
+    text-align: left;
+  }
+}
+
+/* Contact section email wrapping */
+.contact-section .box {
+  padding-left: 0.75rem !important;
+  padding-right: 0.75rem !important;
+}
+.contact-section .box p {
+  font-size: 14px;
+  overflow-wrap: break-word;
+  color: rgba(255, 255, 255, 0.78);
+}
+.contact-section .box p a:hover {
+  color: #ffbd39;
+}
+
+/* Dark project detail modal matching Clark theme */
+#projectModal .modal-content {
+  background-color: #14181b;
+  color: #e4eaee;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+}
+#projectModal .modal-header {
+  align-items: flex-start;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 1.25rem 1.5rem;
+}
+#projectModal .modal-body {
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+#projectModal .modal-meta {
+  color: rgba(255, 255, 255, 0.62);
+  display: block;
+  margin-bottom: 4px;
+  font-size: 13px;
+}
+#projectModal .modal-title {
+  color: #fff;
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+#projectModal .close {
+  color: #fff;
+  text-shadow: none;
+  opacity: 0.75;
+}
+#projectModal .close:hover {
+  color: #ffbd39;
+  opacity: 1;
+}
+#projectModal h4 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #ffbd39;
+  margin: 20px 0 6px;
+}
+#projectModal h4:first-child {
+  margin-top: 0;
+}
+#projectModal p,
+#projectModal li {
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 15px;
+  line-height: 1.65;
+}
+#projectModal ul {
+  padding-left: 18px;
+}
+#projectModal a {
+  color: #ffbd39;
+  text-decoration: underline;
+}
+#projectModal a:hover {
+  color: #ffd57c;
+}
