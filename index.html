@@ -52,31 +52,73 @@
     </header>
 
     <main id="main-content">
-      <section id="home-section" class="hero-band">
-        <div class="container">
-          <div class="hero-grid">
-            <div class="hero-copy">
-              <p class="hero-kicker hero-anim" style="--d:0ms">Hello!</p>
-              <h1 class="hero-title hero-anim" style="--d:90ms">I'm <span>Ben Jason</span></h1>
-              <p class="hero-lead hero-anim" style="--d:170ms">Informatics Engineering Student</p>
-              <p class="hero-submeta hero-anim" style="--d:230ms">Database-first developer at Universitas Brawijaya (Semester 5, GPA 3.71 / 4.00)</p>
-              <div class="cta-group hero-anim" style="--d:300ms">
-                <a href="#projects-section" class="btn btn-primary">See projects</a>
-                <a href="files/CV_Ben_Jason_Metrodata_Technical_Consultant.pdf" target="_blank" rel="noopener" class="btn btn-outline">Download CV</a>
+      <section id="home-section" class="hero-band" aria-roledescription="carousel" aria-label="Introduction slides">
+        <div class="container hero-shell">
+          <div class="hero-slides" id="heroSlides">
+            <div class="hero-slide is-active" data-slide="0" aria-hidden="false">
+              <div class="hero-grid">
+                <div class="hero-copy">
+                  <p class="hero-kicker hero-anim" style="--d:0ms">Hello!</p>
+                  <h1 class="hero-title hero-anim" style="--d:90ms">I'm <span>Ben Jason</span></h1>
+                  <p class="hero-lead hero-anim" style="--d:170ms">Informatics Engineering Student</p>
+                  <p class="hero-submeta hero-anim" style="--d:230ms">Database-first developer at Universitas Brawijaya (Semester 5, GPA 3.71 / 4.00)</p>
+                  <div class="cta-group hero-anim" style="--d:300ms">
+                    <a href="#projects-section" class="btn btn-primary">See projects</a>
+                    <a href="files/CV_Ben_Jason_Maruli_Ritonga.pdf" target="_blank" rel="noopener" class="btn btn-outline">Download CV</a>
+                  </div>
+                </div>
+
+                <div class="hero-portrait-stage hero-anim-portrait" style="--d:140ms">
+                  <img
+                    src="images/ben-hero-almamater.png"
+                    width="310"
+                    height="652"
+                    fetchpriority="high"
+                    decoding="async"
+                    class="hero-portrait-img is-flipped"
+                    alt="Ben Jason Maruli Ritonga standing in a navy Universitas Brawijaya blazer"
+                  >
+                </div>
               </div>
             </div>
 
-            <div class="hero-portrait-stage hero-anim-portrait" style="--d:140ms">
-              <img
-                src="images/ben-hero-almamater.png"
-                width="310"
-                height="652"
-                fetchpriority="high"
-                decoding="async"
-                class="hero-portrait-img"
-                alt="Ben Jason Maruli Ritonga standing in a navy Universitas Brawijaya blazer"
-              >
+            <div class="hero-slide" data-slide="1" aria-hidden="true" hidden>
+              <div class="hero-grid">
+                <div class="hero-copy">
+                  <p class="hero-kicker hero-anim" style="--d:0ms">Hello!</p>
+                  <p class="hero-title hero-anim" style="--d:90ms">I'm a <span>Database &amp; Software</span> Developer</p>
+                  <p class="hero-lead hero-anim" style="--d:170ms">Based in Malang, Indonesia</p>
+                  <p class="hero-submeta hero-anim" style="--d:230ms">Building SQL systems, Firestore apps, business tools, and NumPy ML experiments</p>
+                  <div class="cta-group hero-anim" style="--d:300ms">
+                    <a href="#projects-section" class="btn btn-primary">See projects</a>
+                    <a href="files/CV_Ben_Jason_Maruli_Ritonga.pdf" target="_blank" rel="noopener" class="btn btn-outline">Download CV</a>
+                  </div>
+                </div>
+
+                <div class="hero-portrait-stage hero-anim-portrait" style="--d:140ms">
+                  <img
+                    src="images/ben-about-casual.png"
+                    width="491"
+                    height="761"
+                    decoding="async"
+                    class="hero-portrait-img is-casual-hero"
+                    alt="Ben Jason Maruli Ritonga seated in a white and teal varsity jacket"
+                  >
+                </div>
+              </div>
             </div>
+          </div>
+
+          <div class="hero-controls" aria-label="Hero slide controls">
+            <button type="button" class="hero-dot is-active" data-hero-dot="0" aria-label="Show slide 1" aria-pressed="true">
+              <span class="hero-dot-pill" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="hero-dot" data-hero-dot="1" aria-label="Show slide 2" aria-pressed="false">
+              <span class="hero-dot-pill" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="hero-pause-btn" id="heroPauseBtn" aria-pressed="false" aria-label="Pause hero slideshow">
+              Pause
+            </button>
           </div>
         </div>
       </section>
@@ -86,13 +128,13 @@
           <div class="about-grid">
             <div class="about-portrait-stage reveal reveal-left">
               <img
-                src="images/ben-about-casual.png"
-                width="491"
-                height="761"
+                src="images/ben-about-oxford.webp"
+                width="684"
+                height="1200"
                 loading="lazy"
                 decoding="async"
                 class="about-portrait-img"
-                alt="Ben Jason Maruli Ritonga seated in a white and teal varsity jacket"
+                alt="Ben Jason Maruli Ritonga smiling in a light-blue collared shirt"
               >
             </div>
 
@@ -119,8 +161,8 @@
                   <span class="about-stat-label">Documented projects</span>
                 </p>
                 <div class="cta-group">
-                  <a href="files/CV_Ben_Jason_Metrodata_Technical_Consultant.pdf" target="_blank" rel="noopener" class="btn btn-primary">CV: Database / Consultant</a>
-                  <a href="files/CV_Ben_Jason_XLSmart_AI_ML_Data.pdf" target="_blank" rel="noopener" class="btn btn-outline">CV: AI / ML / Data</a>
+                  <a href="files/CV_Ben_Jason_Maruli_Ritonga.pdf" target="_blank" rel="noopener" class="btn btn-primary">Download CV</a>
+                  <a href="https://github.com/Benjojr" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
                 </div>
               </div>
             </div>
@@ -168,8 +210,7 @@
 
           <div class="resume-cta reveal">
             <div class="cta-group cta-center">
-              <a href="files/CV_Ben_Jason_Metrodata_Technical_Consultant.pdf" target="_blank" rel="noopener" class="btn btn-primary">Download CV (Technical Consultant)</a>
-              <a href="files/CV_Ben_Jason_XLSmart_AI_ML_Data.pdf" target="_blank" rel="noopener" class="btn btn-outline">Download CV (AI / ML &amp; Data)</a>
+              <a href="files/CV_Ben_Jason_Maruli_Ritonga.pdf" target="_blank" rel="noopener" class="btn btn-primary">Download CV</a>
             </div>
           </div>
         </div>
@@ -221,7 +262,8 @@
           </div>
 
           <div class="project-toolbar reveal">
-            <div class="project-filters" role="group" aria-label="Filter projects by track">
+            <div class="project-filters" id="projectFilters" role="group" aria-label="Filter projects by track">
+              <span class="filter-slider" id="filterSlider" aria-hidden="true"></span>
               <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All (14)</button>
               <button type="button" class="filter-btn" data-filter="db" aria-pressed="false">Database &amp; Systems (6)</button>
               <button type="button" class="filter-btn" data-filter="ai" aria-pressed="false">AI / ML &amp; Data (3)</button>

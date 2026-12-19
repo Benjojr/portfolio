@@ -349,14 +349,47 @@ button:focus-visible,
   color: var(--ink-primary);
 }
 
-/* Hero Band with Full-Height Clark Framing & Horizontally Flipped UB Blazer Portrait */
+/* Hero Band: Full-Viewport Clark 2-Slide Crossfade & Tall Cutout Portraits */
 .hero-band {
-  min-height: clamp(640px, calc(100svh - 70px), 840px);
+  min-height: calc(100svh - 70px);
   display: flex;
   align-items: center;
-  padding: 2.5rem 0 0;
+  padding: 2rem 0 1.25rem;
   scroll-margin-top: 72px;
 }
+.hero-shell {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+}
+.hero-slides {
+  position: relative;
+}
+.hero-slide {
+  transition: opacity 0.55s var(--ease-out-expo), transform 0.55s var(--ease-out-expo);
+}
+.hero-slide[hidden] {
+  display: none;
+}
+.hero-slide.is-leaving {
+  opacity: 0;
+  transform: translateY(12px);
+}
+.hero-slide.is-entering {
+  animation: heroSlideIn 0.65s var(--ease-out-expo) both;
+}
+@keyframes heroSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
@@ -364,7 +397,7 @@ button:focus-visible,
   align-items: center;
 }
 .hero-copy {
-  padding-bottom: 2.5rem;
+  padding-bottom: 1.5rem;
 }
 .hero-kicker {
   margin: 0 0 0.7rem;
@@ -376,9 +409,9 @@ button:focus-visible,
 }
 .hero-title {
   margin: 0 0 0.75rem;
-  font-size: clamp(2.65rem, 5.8vw, 4.35rem);
+  font-size: clamp(2.55rem, 5.4vw, 4.25rem);
   font-weight: 800;
-  line-height: 1.06;
+  line-height: 1.08;
   color: var(--ink-primary);
 }
 .hero-title span {
@@ -408,13 +441,79 @@ button:focus-visible,
 .hero-portrait-img {
   display: block;
   width: auto;
-  height: clamp(500px, 78svh, 690px);
+  height: clamp(500px, 78svh, 700px);
   max-width: 100%;
   object-fit: contain;
-  /* Flip horizontally so Ben leans inward toward the headline on the left */
-  transform: scaleX(-1);
   -webkit-mask-image: linear-gradient(to bottom, #000000 84%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000000 84%, transparent 100%);
+}
+.hero-portrait-img.is-flipped {
+  /* Flip horizontally so Ben leans inward toward the headline on the left */
+  transform: scaleX(-1);
+}
+.hero-portrait-img.is-casual-hero {
+  height: clamp(460px, 72svh, 640px);
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+/* Clark-style hero dots + accessible pause control (R-39, >= 44px hit boxes) */
+.hero-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 1.25rem;
+}
+.hero-dot {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-dot-pill {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.35);
+  border: 1px solid var(--border-control);
+  transition: width 0.3s var(--ease-out-expo), background-color 0.25s ease, border-color 0.25s ease;
+}
+.hero-dot.is-active .hero-dot-pill {
+  width: 28px;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.hero-dot:hover .hero-dot-pill {
+  border-color: var(--accent);
+}
+.hero-pause-btn {
+  min-height: 44px;
+  padding: 0 14px;
+  margin-left: 6px;
+  border-radius: 6px;
+  border: 1px solid var(--border-control);
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.hero-pause-btn:hover {
+  border-color: var(--accent);
+  color: var(--ink-primary);
+}
+.hero-pause-btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 @media (max-width: 991.98px) {
@@ -430,14 +529,16 @@ button:focus-visible,
     grid-template-columns: 1fr;
     gap: 1.75rem;
   }
-  .hero-portrait-img {
+  .hero-portrait-img,
+  .hero-portrait-img.is-casual-hero {
     height: auto;
-    max-height: 540px;
+    max-height: 520px;
   }
 }
 @media (max-width: 575.98px) {
-  .hero-portrait-img {
-    max-height: 440px;
+  .hero-portrait-img,
+  .hero-portrait-img.is-casual-hero {
+    max-height: 430px;
   }
 }
 
@@ -461,6 +562,8 @@ button:focus-visible,
   height: clamp(480px, 68svh, 640px);
   max-width: 100%;
   object-fit: contain;
+  -webkit-mask-image: linear-gradient(to bottom, #000000 72%, rgba(0, 0, 0, 0.55) 86%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000000 72%, rgba(0, 0, 0, 0.55) 86%, transparent 100%);
 }
 .lead-copy {
   position: relative;
@@ -632,42 +735,68 @@ button:focus-visible,
 }
 .project-filters {
   position: relative;
-  display: flex;
+  display: inline-flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
+  padding: 6px;
+  border-radius: 8px;
+  background: #0e1217;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.filter-slider {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  height: 44px;
+  border-radius: 6px;
+  background: var(--accent);
+  box-shadow: 0 4px 16px rgba(255, 189, 57, 0.25);
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: transform 0.36s var(--ease-out-expo), width 0.36s var(--ease-out-expo), height 0.36s var(--ease-out-expo), opacity 0.2s ease;
+}
+.filter-slider.is-ready {
+  opacity: 1;
 }
 .filter-btn {
   position: relative;
+  z-index: 1;
   min-height: 44px;
   padding: 0 18px;
   border-radius: 6px;
-  border: 1px solid var(--border-control);
+  border: 1px solid transparent;
   background: transparent;
   color: var(--ink-primary);
   font-family: inherit;
   font-size: 14px;
   font-weight: 500;
-  transition: background-color 0.28s var(--ease-out-expo), border-color 0.28s var(--ease-out-expo), color 0.25s ease, transform 0.2s var(--ease-out-expo), box-shadow 0.28s ease;
+  transition: color 0.26s ease, border-color 0.22s ease, background-color 0.22s ease;
 }
 .filter-btn:hover {
-  border-color: var(--accent);
-  background: rgba(255, 189, 57, 0.12);
-  transform: translateY(-1px);
-}
-.filter-btn:active {
-  transform: scale(0.98);
+  border-color: rgba(255, 189, 57, 0.55);
+  background: rgba(255, 189, 57, 0.1);
 }
 .filter-btn.is-active {
-  background: var(--accent);
-  border-color: var(--accent);
   color: #000000;
   font-weight: 600;
-  box-shadow: 0 4px 16px rgba(255, 189, 57, 0.22);
+}
+.filter-btn.is-active:hover {
+  border-color: transparent;
+  background: transparent;
+}
+/* Fallback solid highlight when JS slider isn't positioned yet */
+.project-filters:not(.has-slider) .filter-btn.is-active {
+  background: var(--accent);
 }
 .filter-status {
   margin: 0;
   font-size: 14px;
   color: var(--ink-secondary);
+  transition: opacity 0.22s ease;
+}
+.filter-status.is-updating {
+  opacity: 0.3;
 }
 
 .projects-grid {
@@ -1117,60 +1246,63 @@ html.js-motion .hero-anim-portrait {
   animation: fadeIn 0.85s var(--ease-out-expo) var(--d, 160ms) forwards;
 }
 
-/* Deliberate Clark-style scroll pause (~120ms beat) before smooth upward glide */
+/* Deliberate Clark-style scroll pause (~140ms beat) before smooth upward glide */
 html.js-motion .reveal {
   opacity: 0;
-  transform: translateY(42px);
-  transition: opacity 0.72s var(--ease-out-expo) calc(120ms + var(--stagger, 0ms)),
-              transform 0.72s var(--ease-out-expo) calc(120ms + var(--stagger, 0ms));
+  transform: translate3d(0, 62px, 0);
+  transition: opacity 0.78s var(--ease-out-expo) calc(140ms + var(--stagger, 0ms)),
+              transform 0.78s var(--ease-out-expo) calc(140ms + var(--stagger, 0ms));
   will-change: opacity, transform;
 }
 html.js-motion .reveal.reveal-left {
-  transform: translate3d(-28px, 24px, 0);
+  transform: translate3d(-32px, 44px, 0);
 }
 html.js-motion .reveal.is-visible {
   opacity: 1;
   transform: translate3d(0, 0, 0);
 }
 
-/* Smooth choreographed project track exit -> enter transition */
-.projects-grid,
-.more-projects {
-  transition: opacity 0.18s ease, transform 0.18s ease;
-}
-.projects-grid.is-exiting,
-.more-projects.is-exiting {
+/* High-specificity project track exit -> staggered enter transitions (overrides .reveal.is-visible cleanly) */
+html.js-motion #featuredGrid.is-exiting .project-tile:not([hidden]) {
   opacity: 0;
-  transform: translateY(10px);
+  transform: translate3d(0, 18px, 0) scale(0.95);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  transition-delay: 0ms;
+}
+html.js-motion #moreSection.is-exiting {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  transition-delay: 0ms;
 }
 
 @keyframes tileEnter {
   from {
     opacity: 0;
-    transform: translateY(20px) scale(0.975);
+    transform: translate3d(0, 34px, 0) scale(0.95);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 @keyframes rowEnter {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translate3d(0, 18px, 0);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
   }
 }
-.projects-grid.is-entering .project-tile:not([hidden]) {
+html.js-motion #featuredGrid.is-entering .project-tile:not([hidden]) {
   opacity: 0;
-  animation: tileEnter 0.44s var(--ease-out-expo) var(--enter-delay, 0ms) forwards;
+  animation: tileEnter 0.52s var(--ease-out-expo) var(--enter-delay, 0ms) forwards;
 }
-.more-list.is-entering li:not([hidden]) {
+html.js-motion #moreList.is-entering li:not([hidden]) {
   opacity: 0;
-  animation: rowEnter 0.36s var(--ease-out-expo) var(--enter-delay, 0ms) forwards;
+  animation: rowEnter 0.42s var(--ease-out-expo) var(--enter-delay, 0ms) forwards;
 }
 
 /* Respect prefers-reduced-motion strictly (R-39, R-19) */

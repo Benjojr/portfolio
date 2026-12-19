@@ -202,7 +202,98 @@
     net: "Apps & Networks"
   };
 
-  /* 1. Accessible Mobile Navigation */
+  /* 1. Clark-Style 2-Slide Hero Crossfade with Pause Control (R-39) */
+  var heroSlides = Array.prototype.slice.call(document.querySelectorAll("#heroSlides .hero-slide"));
+  var heroDots = Array.prototype.slice.call(document.querySelectorAll("[data-hero-dot]"));
+  var heroPauseBtn = document.getElementById("heroPauseBtn");
+  var heroIdx = 0;
+  var heroPaused = prefersReducedMotion;
+  var heroTimer = null;
+  var heroSwapTimer = null;
+
+  function showHeroSlide(nextIdx) {
+    if (!heroSlides.length || nextIdx === heroIdx) { return; }
+    var currentSlide = heroSlides[heroIdx];
+    var nextSlide = heroSlides[nextIdx];
+    if (!currentSlide || !nextSlide) { return; }
+
+    heroDots.forEach(function (dot, i) {
+      var active = i === nextIdx;
+      dot.classList.toggle("is-active", active);
+      dot.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+
+    if (heroSwapTimer) {
+      window.clearTimeout(heroSwapTimer);
+      heroSwapTimer = null;
+    }
+
+    if (prefersReducedMotion) {
+      currentSlide.classList.remove("is-active", "is-leaving", "is-entering");
+      currentSlide.setAttribute("aria-hidden", "true");
+      currentSlide.hidden = true;
+      nextSlide.hidden = false;
+      nextSlide.setAttribute("aria-hidden", "false");
+      nextSlide.classList.add("is-active");
+      heroIdx = nextIdx;
+      return;
+    }
+
+    currentSlide.classList.add("is-leaving");
+    heroSwapTimer = window.setTimeout(function () {
+      heroSwapTimer = null;
+      currentSlide.classList.remove("is-active", "is-leaving", "is-entering");
+      currentSlide.setAttribute("aria-hidden", "true");
+      currentSlide.hidden = true;
+
+      nextSlide.hidden = false;
+      nextSlide.setAttribute("aria-hidden", "false");
+      nextSlide.classList.remove("is-entering");
+      void nextSlide.offsetWidth;
+      nextSlide.classList.add("is-active", "is-entering");
+      heroIdx = nextIdx;
+    }, 280);
+  }
+
+  function startHeroAuto() {
+    if (heroTimer) { window.clearInterval(heroTimer); heroTimer = null; }
+    if (heroPaused || prefersReducedMotion || heroSlides.length < 2) { return; }
+    heroTimer = window.setInterval(function () {
+      showHeroSlide((heroIdx + 1) % heroSlides.length);
+    }, 5500);
+  }
+
+  heroDots.forEach(function (dot) {
+    dot.addEventListener("click", function () {
+      var targetIdx = parseInt(dot.getAttribute("data-hero-dot"), 10);
+      if (!isNaN(targetIdx)) {
+        showHeroSlide(targetIdx);
+        startHeroAuto();
+      }
+    });
+  });
+
+  if (heroPauseBtn) {
+    if (prefersReducedMotion) {
+      heroPauseBtn.setAttribute("aria-pressed", "true");
+      heroPauseBtn.textContent = "Play";
+    }
+    heroPauseBtn.addEventListener("click", function () {
+      heroPaused = !heroPaused;
+      heroPauseBtn.setAttribute("aria-pressed", heroPaused ? "true" : "false");
+      heroPauseBtn.textContent = heroPaused ? "Play" : "Pause";
+      heroPauseBtn.setAttribute("aria-label", heroPaused ? "Play hero slideshow" : "Pause hero slideshow");
+      if (heroPaused && heroTimer) {
+        window.clearInterval(heroTimer);
+        heroTimer = null;
+      } else {
+        startHeroAuto();
+      }
+    });
+  }
+  startHeroAuto();
+
+  /* 2. Accessible Mobile Navigation */
   var siteHeader = document.getElementById("siteHeader");
   var scrollProgress = document.getElementById("scrollProgress");
   var navToggle = document.getElementById("navToggle");
@@ -337,7 +428,9 @@
     });
   }
 
-  /* 4. Project Track Filter with Smooth Choreographed Exit -> Staggered Enter (R-26, R-27) */
+  /* 4. Project Track Filter with Sliding Gold Pill & High-Specificity Exit -> Staggered Enter (R-26, R-27) */
+  var filterContainer = document.getElementById("projectFilters");
+  var filterSlider = document.getElementById("filterSlider");
   var filterButtons = Array.prototype.slice.call(document.querySelectorAll(".filter-btn"));
   var featuredGrid = document.getElementById("featuredGrid");
   var featuredTiles = Array.prototype.slice.call(document.querySelectorAll("#featuredGrid [data-track]"));
@@ -350,6 +443,27 @@
   var currentTrack = "all";
   var filterTimer = null;
 
+  function positionFilterSlider(activeBtn) {
+    if (!filterContainer || !filterSlider || !activeBtn) { return; }
+    var cRect = filterContainer.getBoundingClientRect();
+    var bRect = activeBtn.getBoundingClientRect();
+    var x = bRect.left - cRect.left - 6;
+    var y = bRect.top - cRect.top - 6;
+    filterSlider.style.width = bRect.width + "px";
+    filterSlider.style.height = bRect.height + "px";
+    filterSlider.style.transform = "translate3d(" + x.toFixed(1) + "px, " + y.toFixed(1) + "px, 0)";
+    filterContainer.classList.add("has-slider");
+    filterSlider.classList.add("is-ready");
+  }
+
+  function syncActiveSlider() {
+    var activeBtn = filterContainer ? filterContainer.querySelector(".filter-btn.is-active") : null;
+    if (activeBtn) { positionFilterSlider(activeBtn); }
+  }
+  window.addEventListener("load", syncActiveSlider);
+  window.addEventListener("resize", syncActiveSlider);
+  window.setTimeout(syncActiveSlider, 60);
+
   function commitFilter(track, animateEnter) {
     var featuredVisible = 0;
     var moreVisible = 0;
@@ -359,7 +473,7 @@
       tile.hidden = !show;
       if (show) {
         tile.classList.add("is-visible");
-        tile.style.setProperty("--enter-delay", (featuredVisible * 55) + "ms");
+        tile.style.setProperty("--enter-delay", (featuredVisible * 70) + "ms");
         featuredVisible++;
       }
     });
@@ -368,7 +482,7 @@
       var show = track === "all" || item.getAttribute("data-track") === track;
       item.hidden = !show;
       if (show) {
-        item.style.setProperty("--enter-delay", (moreVisible * 40) + "ms");
+        item.style.setProperty("--enter-delay", (moreVisible * 45) + "ms");
         moreVisible++;
       }
     });
@@ -404,6 +518,7 @@
       filterStatus.textContent = track === "all"
         ? "Showing all " + total + " projects."
         : "Showing " + total + " projects in " + (TRACK_LABELS[track] || track) + ".";
+      filterStatus.classList.remove("is-updating");
     }
   }
 
@@ -411,11 +526,14 @@
     if (track === currentTrack && !filterTimer) { return; }
     currentTrack = track;
 
+    var activeBtn = null;
     filterButtons.forEach(function (btn) {
       var active = btn.getAttribute("data-filter") === track;
       btn.classList.toggle("is-active", active);
       btn.setAttribute("aria-pressed", active ? "true" : "false");
+      if (active) { activeBtn = btn; }
     });
+    if (activeBtn) { positionFilterSlider(activeBtn); }
 
     if (filterTimer) {
       window.clearTimeout(filterTimer);
@@ -427,13 +545,17 @@
       return;
     }
 
-    if (featuredGrid && !featuredGrid.hidden) { featuredGrid.classList.add("is-exiting"); }
+    if (filterStatus) { filterStatus.classList.add("is-updating"); }
+    if (featuredGrid && !featuredGrid.hidden) {
+      featuredGrid.classList.remove("is-entering");
+      featuredGrid.classList.add("is-exiting");
+    }
     if (moreSection && !moreSection.hidden) { moreSection.classList.add("is-exiting"); }
 
     filterTimer = window.setTimeout(function () {
       filterTimer = null;
       commitFilter(track, true);
-    }, 150);
+    }, 190);
   }
 
   filterButtons.forEach(function (btn) {
