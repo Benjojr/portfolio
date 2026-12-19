@@ -202,12 +202,11 @@
     net: "Apps & Networks"
   };
 
-  /* 1. Clark-Style 2-Slide Hero Crossfade with Pause Control (R-39) */
+  /* 1. Clark-Style 2-Slide Auto Hero Crossfade + Touch Swipe */
+  var heroSlidesEl = document.getElementById("heroSlides");
   var heroSlides = Array.prototype.slice.call(document.querySelectorAll("#heroSlides .hero-slide"));
   var heroDots = Array.prototype.slice.call(document.querySelectorAll("[data-hero-dot]"));
-  var heroPauseBtn = document.getElementById("heroPauseBtn");
   var heroIdx = 0;
-  var heroPaused = prefersReducedMotion;
   var heroTimer = null;
   var heroSwapTimer = null;
 
@@ -257,7 +256,7 @@
 
   function startHeroAuto() {
     if (heroTimer) { window.clearInterval(heroTimer); heroTimer = null; }
-    if (heroPaused || prefersReducedMotion || heroSlides.length < 2) { return; }
+    if (prefersReducedMotion || heroSlides.length < 2) { return; }
     heroTimer = window.setInterval(function () {
       showHeroSlide((heroIdx + 1) % heroSlides.length);
     }, 5500);
@@ -273,23 +272,25 @@
     });
   });
 
-  if (heroPauseBtn) {
-    if (prefersReducedMotion) {
-      heroPauseBtn.setAttribute("aria-pressed", "true");
-      heroPauseBtn.textContent = "Play";
-    }
-    heroPauseBtn.addEventListener("click", function () {
-      heroPaused = !heroPaused;
-      heroPauseBtn.setAttribute("aria-pressed", heroPaused ? "true" : "false");
-      heroPauseBtn.textContent = heroPaused ? "Play" : "Pause";
-      heroPauseBtn.setAttribute("aria-label", heroPaused ? "Play hero slideshow" : "Pause hero slideshow");
-      if (heroPaused && heroTimer) {
-        window.clearInterval(heroTimer);
-        heroTimer = null;
-      } else {
+  /* Natural horizontal swipe on mobile Android browsers */
+  if (heroSlidesEl && heroSlides.length > 1) {
+    var swipeStartX = 0;
+    var swipeStartY = 0;
+    heroSlidesEl.addEventListener("touchstart", function (e) {
+      if (!e.touches || e.touches.length !== 1) { return; }
+      swipeStartX = e.touches[0].clientX;
+      swipeStartY = e.touches[0].clientY;
+    }, { passive: true });
+    heroSlidesEl.addEventListener("touchend", function (e) {
+      if (!e.changedTouches || !e.changedTouches.length) { return; }
+      var dx = e.changedTouches[0].clientX - swipeStartX;
+      var dy = e.changedTouches[0].clientY - swipeStartY;
+      if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+        var next = dx < 0 ? (heroIdx + 1) % heroSlides.length : (heroIdx - 1 + heroSlides.length) % heroSlides.length;
+        showHeroSlide(next);
         startHeroAuto();
       }
-    });
+    }, { passive: true });
   }
   startHeroAuto();
 
@@ -462,6 +463,9 @@
   }
   window.addEventListener("load", syncActiveSlider);
   window.addEventListener("resize", syncActiveSlider);
+  window.addEventListener("orientationchange", function () {
+    window.setTimeout(syncActiveSlider, 120);
+  });
   window.setTimeout(syncActiveSlider, 60);
 
   function commitFilter(track, animateEnter) {
